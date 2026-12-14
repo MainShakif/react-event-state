@@ -1,8 +1,16 @@
 // import Cart from "./Cart";
 // import Counter from "./Counter";
 
-import Batter from "./Batter";
-import Goals from "./Goals";
+// import Batter from "./Batter";
+// import Goals from "./Goals";
+import { Suspense } from "react";
+import Users from "./Users";
+
+const usersDataPromise = async () => {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  const data = await res.json();
+  return data;
+};
 
 const App = () => {
   // const handleClick = () => {
@@ -15,8 +23,11 @@ const App = () => {
 
   return (
     <div>
-      <Batter />
-      <Goals />
+      <Suspense fallback={<div>Loading......</div>}>
+        <UsersusersDataPromise ={usersDataPromise}/>
+      </Suspense>
+      {/* <Batter />
+      <Goals /> */}
       {/* <Cart />
 
       <Counter /> */}
@@ -34,3 +45,15 @@ const App = () => {
 };
 
 export default App;
+
+/**
+ * *core concepts of REACT
+ * 1. Component
+ * 2. JSX
+ * 3. Props
+ * 4. Events
+ * 5. State
+ *
+ *
+ *
+ */
