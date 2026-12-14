@@ -1,4 +1,8 @@
-import Cart from "./Cart";
+// import Cart from "./Cart";
+// import Counter from "./Counter";
+
+import Batter from "./Batter";
+import Goals from "./Goals";
 
 const App = () => {
   // const handleClick = () => {
@@ -11,7 +15,11 @@ const App = () => {
 
   return (
     <div>
-      <Cart />
+      <Batter />
+      <Goals />
+      {/* <Cart />
+
+      <Counter /> */}
       {/* <h2>Explore react event state</h2>
 
       <button>Click Me</button>
